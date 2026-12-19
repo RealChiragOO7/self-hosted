@@ -2,6 +2,7 @@ include:
   - ./network/compose.yaml
   - ./services/bento-pdf/compose.yaml
   - ./services/beszel/compose.yaml
+  - ./services/convertX/compose.yaml
   - ./services/glance/compose.yaml
   - ./services/pihole/compose.yaml
   - ./services/stirling-pdf/compose.yaml

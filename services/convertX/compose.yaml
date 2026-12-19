@@ -1,0 +1,25 @@
+# More info at https://github.com/C4illin/ConvertX
+
+services:
+  convertx:
+    image: ghcr.io/c4illin/convertx
+    container_name: convertx
+    environment:
+      - PUID=${PUID}  # Your user ID (run: id -u)
+      - PGID=${PGID}  # Your group ID (run: id -g)
+      - JWT_SECRET=${JWT_SECRET} # will use randomUUID() if unset
+      # - HTTP_ALLOWED=true # uncomment this if accessing it over a non-https connection
+    volumes:
+      - ${BASE_DATA_PATH}/convertx:/app/data
+    ports:
+      - "3000:3000"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.convertx.rule=Host(`convertx.${ROOT_DOMAIN}`)"
+      - "traefik.http.routers.convertx.entrypoints=websecure"
+      - "traefik.http.routers.convertx.tls=true"
+      - "traefik.http.services.convertx.loadbalancer.server.port=3000"
+    networks:
+      custom_network:
+        ipv4_address: 172.20.0.xx
+    restart: unless-stopped
